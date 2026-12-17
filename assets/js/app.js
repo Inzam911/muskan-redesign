@@ -37,7 +37,7 @@
       case 'admission_monthly':
         if(!(p.admission > 0) || !(p.monthly > 0)) return null;
         return '<span class="price__main">' + tk(p.monthly) + ' <small>/ মাস</small></span>' +
-               '<span class="price__sub">ভর্তি ফি ' + tk(p.admission) + '</span>';
+               '<span class="price__sub">ভর্তি ফি ' + tk(p.admission) + (p.admissionNote ? ' · ' + esc(p.admissionNote) : '') + '</span>';
       case 'custom':
         return p.label ? '<span class="price__main">' + esc(p.label) + '</span>' : null;
       default: /* fixed */
@@ -226,6 +226,36 @@
     window.addEventListener('resize', function(){ if(window.innerWidth >= 1220 && d.classList.contains('is-open')) hide(); });
   }
 
+  /* ---------- one-year tracks: "which course is for me?" ---------- */
+  function trackHint(slug){
+    var T = window.MK_TRACKS, me = slug === T.a.slug ? T.a : T.b, other = me === T.a ? T.b : T.a;
+    return '<div class="track-hint"><p><b>এই কোর্সটি ' + esc(me.tag === 'শূন্য থেকে শুরু' ? 'শূন্য থেকে শুরু করা শিক্ষার্থীদের' : 'আরবি জানা শিক্ষার্থীদের') + ' জন্য।</b> ' + esc(me.lead) + '</p>' +
+      '<p>' + esc(other.tag) + '? তাহলে <a class="link" href="course.html?c=' + esc(other.slug) + '">' + esc(other.name) + '</a> দেখুন, অথবা <a class="link" href="index.html#which-course">দুই কোর্সের পার্থক্য</a> মিলিয়ে নিন।</p></div>';
+  }
+  function initTracks(){
+    var host = $('[data-tracks]'); var T = window.MK_TRACKS; if(!host || !T) return;
+    function card(t, cls){
+      var c = (window.MK_COURSES || []).filter(function(x){ return x.slug === t.slug; })[0] || {};
+      return '<article class="track ' + cls + '">' +
+        '<div class="track__top"><span class="track__tag">' + esc(t.tag) + '</span><span class="track__ar" lang="ar" dir="rtl">' + esc(t.ar) + '</span></div>' +
+        '<h3>' + esc(t.name) + '</h3><p>' + esc(t.lead) + '</p>' +
+        '<ul class="track__facts"><li><span>মেয়াদ</span><b>১ বছর</b></li><li><span>ক্লাস</span><b>' + esc(t.days) + '</b></li><li><span>মাসিক</span><b>৳১,০০০</b></li></ul>' +
+        '<div class="track__btns"><a class="btn btn--primary" href="course.html?c=' + esc(t.slug) + '">বিস্তারিত ও সিলেবাস</a>' +
+        (c.enrol ? '<a class="btn btn--secondary" href="' + esc(c.enrol.url) + '" target="_blank" rel="noopener">ভর্তির তথ্য</a>' : '') + '</div>' +
+      '</article>';
+    }
+    var rows = T.rows.map(function(r){
+      return '<tr><th scope="row">' + esc(r[0]) + '</th><td data-label="' + esc(T.a.name) + '">' + esc(r[1]) + '</td><td data-label="' + esc(T.b.name) + '">' + esc(r[2]) + '</td></tr>';
+    }).join('');
+    host.innerHTML =
+      '<div class="tracks">' + card(T.a, 'track--a') + card(T.b, 'track--b') + '</div>' +
+      '<div class="decide"><b>এক প্রশ্নে সিদ্ধান্ত:</b> আপনি কি "এসো আরবি শিখি" বা সমমানের কিতাব (কওমি: হেদায়াতুন নাহু/কাফিয়া, আলিয়া: দাখিল) শেষ করেছেন?' +
+        '<ul><li><span>হ্যাঁ</span> <a class="link" href="course.html?c=' + esc(T.a.slug) + '">' + esc(T.a.name) + '</a></li><li><span>না / নিশ্চিত নই</span> <a class="link" href="course.html?c=' + esc(T.b.slug) + '">' + esc(T.b.name) + '</a>, অথবা আগে <a class="link" href="#" data-route="level">ফ্রি লেভেল টেস্ট</a> দিন</li></ul></div>' +
+      '<details class="diff-wrap" open><summary>বিস্তারিত পার্থক্য</summary>' +
+        '<div class="diff-scroll"><table class="diff"><thead><tr><th scope="col">বিষয়</th><th scope="col">' + esc(T.a.name) + '</th><th scope="col">' + esc(T.b.name) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '</details>';
+  }
+
   /* ---------- course detail template ---------- */
   function initDetail(){
     var host = $('[data-course-detail]'); if(!host || !window.MK_COURSES) return;
@@ -245,7 +275,11 @@
       : 'বোতামে চাপলে হোয়াটসঅ্যাপে কোর্সের নামসহ বার্তা খুলবে; সেখানে ভর্তির নিয়ম জানানো হবে।';
     function sec(title, body){ return body ? '<section class="dsec dgrid"><h2>' + title + '</h2><div>' + body + '</div></section>' : ''; }
     function list(a){ return a && a.length ? '<ul class="checks">' + a.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : ''; }
-    var curriculum = c.curriculum && c.curriculum.length ? '<ol class="modules">' + c.curriculum.map(function(m){ return '<li><b>' + esc(m.h) + '</b><span>' + esc(m.d) + '</span></li>'; }).join('') + '</ol>' : '';
+    var curriculum = c.curriculum && c.curriculum.length ? '<ol class="modules">' + c.curriculum.map(function(m){ return '<li><b>' + esc(m.h) + '</b>' +
+      (m.ar ? '<ol class="arlist" lang="ar" dir="rtl">' + m.ar.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : '') +
+      (m.d ? '<span>' + esc(m.d) + '</span>' : '') +
+      (m.chips ? '<ul class="archips" lang="ar" dir="rtl">' + m.chips.map(function(x){ return '<li>قِصَصٌ فِي ' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+      '</li>'; }).join('') + '</ol>' : '';
     var teacher = c.instructor && window.MK_TEACHERS[c.instructor];
     var teacherHTML = teacher ? '<div class="tcard"><img src="' + esc(teacher.photo) + '" alt="' + esc(teacher.name) + '" width="132" height="132" loading="lazy"><div><h3>' + esc(teacher.name) + '</h3><p class="tcard__role">' + esc(teacher.role) + '</p><p>' + esc(teacher.bio) + '</p></div></div>' : '';
     var media = c.image
@@ -269,10 +303,14 @@
           media +
         '</div>' +
         (info.length ? '<ul class="keyinfo">' + info.map(function(r){ return '<li><span>' + r[0] + '</span><b>' + esc(r[1]) + '</b></li>'; }).join('') + '</ul>' : '') +
+        (window.MK_TRACKS && (c.slug === MK_TRACKS.a.slug || c.slug === MK_TRACKS.b.slug) ? trackHint(c.slug) : '') +
         sec('কোর্সে যা থাকছে', list(c.benefits)) +
         sec('কোর্স শেষে যা পারবেন', list(c.outcomes)) +
         sec('কোর্সের কাঠামো', curriculum) +
-        sec('কার জন্য', c.prerequisites ? '<p>' + esc(c.prerequisites) + '</p>' : '') +
+        sec('কার জন্য', c.audience ? list(c.audience) : (c.prerequisites ? '<p>' + esc(c.prerequisites) + '</p>' : '')) +
+        sec('ভর্তি যোগ্যতা ও শর্ত', list(c.requirements)) +
+        sec('ফি ও পরিশোধ', list(c.fees)) +
+        sec('ঐচ্ছিক অতিরিক্ত শেখা', list(c.extras)) +
         sec('শিক্ষক', teacherHTML) +
         sec('গুরুত্বপূর্ণ তথ্য', list(c.notes)) +
         '<section class="dsec dgrid"><h2>প্রশ্ন আছে?</h2><div><p class="notice">ভর্তির আগে যেকোনো প্রশ্ন হোয়াটসঅ্যাপে করতে পারেন: <a class="link" data-wa href="#">' + esc(window.MK_SITE.whatsappDisplay) + '</a></p></div></section>' +
@@ -372,7 +410,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function(){
-    initSlider(); initPalette(); initScrollFab();
+    initSlider(); initPalette(); initScrollFab(); initTracks();
     initDetail(); initCourses(); initBooks(); initTeachers(); initLinks(); initTheme(); initLang(); initDrawer();
     var y = $('[data-year]'); if(y) y.textContent = bnNum(new Date().getFullYear());
     /* screenshot helper: ?eager=1 loads every image immediately */
