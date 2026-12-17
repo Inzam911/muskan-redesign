@@ -452,3 +452,22 @@ button{font:inherit;color:inherit}
 [data-palette="gradient"] .ccard:nth-child(4n+4) .fallback-cover{background:var(--g-p4)}
 [data-palette="gradient"] .cta-band{background:radial-gradient(80% 90% at 50% 120%,rgba(47,107,255,.8),transparent 70%),var(--g-hero)}
 [data-palette="gradient"] .cta-band .btn:not(.btn--ghost){color:#070B18}
+
+/* ---- Floating buttons: scroll to bottom/top + WhatsApp ---- */
+.floats{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
+.fab{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer;border:0;font:inherit;box-shadow:0 6px 18px rgba(4,8,20,.28);transition:transform .2s,opacity .25s,visibility .25s}
+.fab:focus-visible{outline:3px solid #9DB8FF;outline-offset:3px}
+.fab svg{flex:none}
+.fab--scroll{width:44px;height:44px;border-radius:50%;background:var(--c-surface);color:var(--c-text);border:1px solid var(--c-border)}
+.fab--scroll svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.fab--scroll.is-up svg{transform:rotate(180deg)}
+.fab--scroll.is-hidden{opacity:0;visibility:hidden}
+.fab--wa{background:#25D366;color:#06281A;border-radius:999px;padding:7px 14px 7px 8px;min-height:48px}
+.fab--wa svg{width:32px;height:32px;fill:#fff;background:#128C4A;border-radius:50%;padding:5px}
+.fab__label{display:flex;flex-direction:column;font-size:11px;line-height:1.25;font-weight:500;text-align:left}
+.fab__label b{font-size:13px;font-weight:700}
+.fab:hover{transform:translateY(-2px)}
+@media (max-width:479px){.fab--wa{padding:6px 12px 6px 6px;min-height:44px}.fab--wa svg{width:30px;height:30px}.fab__label{font-size:10px}.fab__label b{font-size:12px}}
+@media print{.floats{display:none}}
+@media (prefers-reduced-motion:reduce){.fab,.fab--scroll svg{transition:none}}
+.footer{padding-bottom:84px}
