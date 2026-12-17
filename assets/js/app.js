@@ -329,8 +329,22 @@
     if(reduce || m) setPaused(true); else start();
   }
 
+  /* Preview-only: switch between the teal palette and the "Clipio" palette */
+  function initPalette(){
+    var btns = $$('[data-palette-set]'); if(!btns.length) return;
+    function mark(){ var cur = document.documentElement.getAttribute('data-palette') || 'teal';
+      btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-palette-set') === cur ? 'true' : 'false'); }); }
+    btns.forEach(function(b){ b.addEventListener('click', function(){
+      var v = b.getAttribute('data-palette-set');
+      if(v === 'teal') document.documentElement.removeAttribute('data-palette'); else document.documentElement.setAttribute('data-palette', v);
+      try{ localStorage.setItem('mk-palette', v); }catch(e){}
+      mark();
+    }); });
+    mark();
+  }
+
   document.addEventListener('DOMContentLoaded', function(){
-    initSlider();
+    initSlider(); initPalette();
     initDetail(); initCourses(); initBooks(); initTeachers(); initLinks(); initTheme(); initLang(); initDrawer();
     var y = $('[data-year]'); if(y) y.textContent = bnNum(new Date().getFullYear());
     /* screenshot helper: ?eager=1 loads every image immediately */
