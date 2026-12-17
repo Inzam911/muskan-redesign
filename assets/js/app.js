@@ -281,6 +281,34 @@
 
   /* ---------- boot ---------- */
   /* Hero slider: fade, autoplay 6s, pauses on hover/focus/touch, off with reduced motion */
+  function initScrollFab(){
+    var b = document.querySelector('[data-scroll-fab]'); if(!b) return;
+    var lastY = window.scrollY, up = false;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function set(isUp){
+      up = isUp; b.classList.toggle('is-up', up);
+      var t = up ? 'সবার উপরে যান' : 'সবার নিচে যান';
+      b.setAttribute('aria-label', t); b.title = t;
+    }
+    function update(){
+      var y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
+      b.classList.toggle('is-hidden', max < 400);
+      if (y < 80) set(false);
+      else if (y > max - 80) set(true);
+      else if (Math.abs(y - lastY) > 4) set(y < lastY);
+      lastY = y;
+    }
+    window.addEventListener('scroll', update, {passive:true});
+    window.addEventListener('resize', update);
+    window.addEventListener('load', update);
+    if (window.ResizeObserver) new ResizeObserver(update).observe(document.body);
+    b.addEventListener('click', function(){
+      var top = up ? 0 : document.documentElement.scrollHeight;
+      window.scrollTo({top: top, behavior: reduce ? 'auto' : 'smooth'});
+    });
+    update();
+  }
+
   function initSlider(){
     var root = $('[data-slider]'); if(!root) return;
     var slides = $$('.slide', root), dotsWrap = $('[data-dots]', root), pp = $('[data-pause]', root);
@@ -344,7 +372,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function(){
-    initSlider(); initPalette();
+    initSlider(); initPalette(); initScrollFab();
     initDetail(); initCourses(); initBooks(); initTeachers(); initLinks(); initTheme(); initLang(); initDrawer();
     var y = $('[data-year]'); if(y) y.textContent = bnNum(new Date().getFullYear());
     /* screenshot helper: ?eager=1 loads every image immediately */
