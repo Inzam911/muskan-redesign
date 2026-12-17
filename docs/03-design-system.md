@@ -104,3 +104,19 @@ Shadow: cards get `0 1px 2px` at most; only the drawer gets the soft "pop" shado
 ## Hero slider
 
 One `.slider` with seven `.slide` items stacked in one grid cell (height = tallest slide, so nothing jumps). Fade 450ms, autoplay every 6s; pauses on hover, keyboard focus, hidden tab, or the pause button; no autoplay under `prefers-reduced-motion`. Mobile first: image on top, text below, two equal buttons; from 1024px text and image sit side by side. Arabic lines in slides use Al Qalam. In WordPress each slide maps to a repeater row (label, heading, text, button, image or Arabic line).
+
+## Alternative palette: "Clipio" (for comparison)
+
+The first preview's colours, kept flat (its pastel gradients are left out, as the brief forbids gradients). Only colour tokens change; type, spacing, radius and components are identical. Open any page with `?palette=clipio` (or `?palette=teal` to go back), or use the টিল / ক্লিপিও switch in the preview bar; the choice is remembered.
+
+| Token | Light | Dark |
+|---|---|---|
+| `--c-bg` | `#FFFFFF` | `#0B0D13` |
+| `--c-soft` | `#F6F7F9` | `#10131B` |
+| `--c-surface` | `#FFFFFF` | `#131722` |
+| `--c-text` | `#0D0F14` | `#F2F3F7` |
+| `--c-muted` | `#5D636F` | `#9AA1AE` |
+| `--c-teal` (accent) | `#2B63F0` | `#5B8CFF` |
+| `--c-teal-ink` | `#1F55E0` | `#86A8FF` |
+| `--c-deep` | `#070B18` | `#161C30` |
+| `--c-border` | `#E8EAEF` | `#232836` |
