@@ -409,3 +409,46 @@ button{font:inherit;color:inherit}
 .palette-switch{display:inline-flex;gap:4px;margin-inline-start:10px;vertical-align:middle}
 .palette-switch button{font:inherit;font-size:12px;line-height:1;padding:4px 9px;border-radius:6px;border:1px solid rgba(255,255,255,.35);background:transparent;color:inherit;cursor:pointer}
 .palette-switch button[aria-pressed="true"]{background:#fff;color:#0D0F14;border-color:#fff}
+
+/* ---- DEMO palette "gradient": the first preview's look (dark glowing hero, pastel gradient tiles).
+   Not part of the Master Brief design (which forbids gradients); shown for comparison only. ---- */
+[data-palette="gradient"]{
+  --g-hero:#070B18;
+  --g-glow:radial-gradient(70% 60% at 50% 115%,rgba(47,107,255,.75),rgba(47,107,255,0) 70%),radial-gradient(40% 40% at 85% 10%,rgba(120,90,255,.25),transparent 70%);
+  --g-p1:linear-gradient(135deg,#EFEAFF,#DCD0FF);
+  --g-p2:linear-gradient(135deg,#FFEEF0,#FFD9DE);
+  --g-p3:linear-gradient(135deg,#E6F4FF,#CFE6FF);
+  --g-p4:linear-gradient(135deg,#E9FBF1,#CDF2DE);
+  --g-soft:linear-gradient(180deg,#F7F8FC,#EEF2FF);
+}
+[data-palette="gradient"][data-theme="dark"]{
+  --g-hero:#05070F;
+  --g-p1:linear-gradient(135deg,#221D38,#2C2450);
+  --g-p2:linear-gradient(135deg,#2D1C22,#3D222B);
+  --g-p3:linear-gradient(135deg,#162436,#1B2F4A);
+  --g-p4:linear-gradient(135deg,#14291F,#18382A);
+  --g-soft:linear-gradient(180deg,#0E111A,#121733);
+}
+[data-palette="gradient"] .header,
+[data-palette="gradient"] .hero--slider{
+  --c-text:#FFFFFF; --c-muted:rgba(255,255,255,.72); --c-surface:rgba(255,255,255,.06);
+  --c-soft:rgba(255,255,255,.08); --c-border:rgba(255,255,255,.16); --c-teal-ink:#9DB8FF;
+  color:#fff;
+}
+[data-palette="gradient"] .header{background:color-mix(in srgb,var(--g-hero) 88%,transparent);backdrop-filter:blur(14px);border-bottom-color:rgba(255,255,255,.07)}
+[data-palette="gradient"] .brand__mark{background:#2B63F0}
+[data-palette="gradient"] .hero--slider{background:var(--g-glow),var(--g-hero)}
+[data-palette="gradient"] .hero--slider .btn--secondary:hover{border-color:#fff}
+[data-palette="gradient"] .hero--slider .frame,
+[data-palette="gradient"] .hero--slider .mosaic img{border-color:rgba(255,255,255,.12)}
+[data-palette="gradient"] .hero--slider .frame--type{background:linear-gradient(135deg,rgba(120,90,255,.42),rgba(47,107,255,.22));border-color:rgba(255,255,255,.14)}
+[data-palette="gradient"] .hero--slider .books3{background:var(--g-p1);border-color:transparent}
+[data-palette="gradient"] .section--soft{background:var(--g-soft)}
+[data-palette="gradient"] .band{background:var(--g-p1);border-color:transparent}
+[data-palette="gradient"] .fallback-cover{background:var(--g-p3);color:var(--c-text)}
+[data-palette="gradient"] .fallback-cover .ar{color:var(--c-teal-ink)}
+[data-palette="gradient"] .ccard:nth-child(4n+1) .fallback-cover{background:var(--g-p1)}
+[data-palette="gradient"] .ccard:nth-child(4n+2) .fallback-cover{background:var(--g-p2)}
+[data-palette="gradient"] .ccard:nth-child(4n+4) .fallback-cover{background:var(--g-p4)}
+[data-palette="gradient"] .cta-band{background:radial-gradient(80% 90% at 50% 120%,rgba(47,107,255,.8),transparent 70%),var(--g-hero)}
+[data-palette="gradient"] .cta-band .btn:not(.btn--ghost){color:#070B18}
