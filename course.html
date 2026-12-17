@@ -8,16 +8,16 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F8FAF8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F1918" media="(prefers-color-scheme: dark)">
-<script>(function(){try{var q=(location.search.match(/[?&]theme=(light|dark)/)||[])[1];var t=q||localStorage.getItem('mk-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);var pq=(location.search.match(/[?&]palette=(clipio|teal)/)||[])[1];var pl=pq||localStorage.getItem('mk-palette');if(pq)localStorage.setItem('mk-palette',pq);if(pl==='clipio')document.documentElement.setAttribute('data-palette','clipio');}catch(e){}})();</script>
+<script>(function(){try{var q=(location.search.match(/[?&]theme=(light|dark)/)||[])[1];var t=q||localStorage.getItem('mk-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);var pq=(location.search.match(/[?&]palette=(clipio|gradient|teal)/)||[])[1];var pl=pq||localStorage.getItem('mk-palette');if(pq)localStorage.setItem('mk-palette',pq);if(pl==='clipio'||pl==='gradient')document.documentElement.setAttribute('data-palette',pl);}catch(e){}})();</script>
 <link rel="preconnect" href="https://muskanarabic.com">
 <link rel="preload" href="assets/fonts/hind-siliguri-regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/hind-siliguri-bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=20261217c">
-<link rel="stylesheet" href="assets/css/site.css?v=20261217c">
+<link rel="stylesheet" href="assets/css/tokens.css?v=20261217e">
+<link rel="stylesheet" href="assets/css/site.css?v=20261217e">
 </head>
 <body>
 <a class="skip" href="#main">মূল অংশে যান</a>
-<p class="preview-bar">ডিজাইন প্রিভিউ · লাইভ সাইটে কোনো পরিবর্তন হয়নি · <a href="docs/">ডকুমেন্টেশন</a><span class="palette-switch" role="group" aria-label="রঙের বিকল্প"><button type="button" data-palette-set="teal">টিল</button><button type="button" data-palette-set="clipio">ক্লিপিও</button></span></p>
+<p class="preview-bar">ডিজাইন প্রিভিউ · লাইভ সাইটে কোনো পরিবর্তন হয়নি · <a href="docs/">ডকুমেন্টেশন</a><span class="palette-switch" role="group" aria-label="রঙের বিকল্প"><button type="button" data-palette-set="teal">টিল</button><button type="button" data-palette-set="clipio">ক্লিপিও</button><button type="button" data-palette-set="gradient">গ্রেডিয়েন্ট</button></span></p>
 <header class="header">
   <div class="wrap header__in">
     <a class="brand" href="index.html" aria-label="মুসকান এরাবিক একাডেমি, হোম">
@@ -136,7 +136,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/data.js?v=20261217c"></script>
-<script src="assets/js/app.js?v=20261217c"></script>
+<script src="assets/js/data.js?v=20261217e"></script>
+<script src="assets/js/app.js?v=20261217e"></script>
 </body>
 </html>
