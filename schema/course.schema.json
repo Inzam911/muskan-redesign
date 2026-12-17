@@ -4,81 +4,423 @@
   "title": "Muskan course",
   "description": "One record per course. Maps to the mk_course post type (docs/06-wordpress-mapping.md). Optional fields are omitted, never filled with placeholders.",
   "type": "object",
-  "required": ["slug", "title", "category", "delivery", "short", "price", "enrol", "status", "order"],
+  "required": [
+    "slug",
+    "title",
+    "category",
+    "delivery",
+    "short",
+    "price",
+    "enrol",
+    "status",
+    "order"
+  ],
   "properties": {
-    "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-    "title": { "type": "string", "minLength": 3, "maxLength": 90 },
-    "category": { "enum": ["short", "long", "personal", "recorded"] },
-    "delivery": { "enum": ["live", "recorded", "hybrid", "personal"] },
-    "typeLabel": { "type": "string" },
-    "short": { "type": "string", "maxLength": 180 },
-    "status": { "enum": ["published", "draft", "closed"] },
-    "order": { "type": "integer", "minimum": 0 },
-    "featured": { "type": "boolean" },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 90
+    },
+    "category": {
+      "enum": [
+        "short",
+        "long",
+        "personal",
+        "recorded"
+      ]
+    },
+    "delivery": {
+      "enum": [
+        "live",
+        "recorded",
+        "hybrid",
+        "personal"
+      ]
+    },
+    "typeLabel": {
+      "type": "string"
+    },
+    "short": {
+      "type": "string",
+      "maxLength": 180
+    },
+    "status": {
+      "enum": [
+        "published",
+        "draft",
+        "closed"
+      ]
+    },
+    "order": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "featured": {
+      "type": "boolean"
+    },
     "image": {
       "type": "object",
-      "required": ["src", "w", "h"],
-      "properties": { "src": { "type": "string", "format": "uri" }, "w": { "type": "integer" }, "h": { "type": "integer" } }
+      "required": [
+        "src",
+        "w",
+        "h"
+      ],
+      "properties": {
+        "src": {
+          "type": "string",
+          "format": "uri"
+        },
+        "w": {
+          "type": "integer"
+        },
+        "h": {
+          "type": "integer"
+        }
+      }
     },
-    "fallbackAr": { "type": "string" },
+    "fallbackAr": {
+      "type": "string"
+    },
     "price": {
       "type": "object",
-      "required": ["mode"],
+      "required": [
+        "mode"
+      ],
       "properties": {
-        "mode": { "enum": ["fixed", "monthly", "admission_monthly", "free", "custom"] },
-        "amount": { "type": "number", "exclusiveMinimum": 0 },
-        "regular": { "type": "number", "exclusiveMinimum": 0 },
-        "admission": { "type": "number", "exclusiveMinimum": 0 },
-        "monthly": { "type": "number", "exclusiveMinimum": 0 },
-        "usd": { "type": "number", "exclusiveMinimum": 0 },
-        "label": { "type": "string" }
+        "mode": {
+          "enum": [
+            "fixed",
+            "monthly",
+            "admission_monthly",
+            "free",
+            "custom"
+          ]
+        },
+        "amount": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "regular": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "admission": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "monthly": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "usd": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "label": {
+          "type": "string"
+        },
+        "admissionNote": {
+          "type": "string",
+          "description": "Short qualifier shown next to the admission fee, e.g. offer limit"
+        }
       },
       "allOf": [
-        { "if": { "properties": { "mode": { "const": "fixed" } } }, "then": { "required": ["amount"] } },
-        { "if": { "properties": { "mode": { "const": "monthly" } } }, "then": { "required": ["amount"] } },
-        { "if": { "properties": { "mode": { "const": "admission_monthly" } } }, "then": { "required": ["admission", "monthly"] } },
-        { "if": { "properties": { "mode": { "const": "custom" } } }, "then": { "required": ["label"] } }
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "fixed"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "amount"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "monthly"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "amount"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "admission_monthly"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "admission",
+              "monthly"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "custom"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "label"
+            ]
+          }
+        }
       ]
     },
     "enrol": {
       "type": "object",
-      "required": ["url", "kind"],
+      "required": [
+        "url",
+        "kind"
+      ],
       "properties": {
-        "url": { "type": "string", "format": "uri" },
-        "kind": { "enum": ["cart", "whatsapp", "form"] },
-        "wcId": { "type": "integer" },
-        "label": { "type": "string" }
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "kind": {
+          "enum": [
+            "cart",
+            "whatsapp",
+            "form"
+          ]
+        },
+        "wcId": {
+          "type": "integer"
+        },
+        "label": {
+          "type": "string"
+        }
       },
-      "if": { "properties": { "kind": { "const": "cart" } } },
-      "then": { "required": ["wcId"] }
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "cart"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "wcId"
+        ]
+      }
     },
-    "classes": { "type": "string" },
-    "lessons": { "type": "string" },
-    "duration": { "type": "string" },
-    "classLength": { "type": "string" },
-    "schedule": { "type": "string" },
-    "platform": { "type": "string" },
-    "batch": { "type": "string" },
-    "videoTime": { "type": "string" },
-    "access": { "type": "string" },
-    "resources": { "type": "string" },
-    "liveParts": { "type": "string" },
-    "recordedParts": { "type": "string" },
-    "instructor": { "type": "string", "description": "Key of a teacher record" },
-    "prerequisites": { "type": "string" },
-    "benefits": { "type": "array", "items": { "type": "string" } },
-    "outcomes": { "type": "array", "items": { "type": "string" } },
-    "notes": { "type": "array", "items": { "type": "string" } },
+    "classes": {
+      "type": "string"
+    },
+    "lessons": {
+      "type": "string"
+    },
+    "duration": {
+      "type": "string"
+    },
+    "classLength": {
+      "type": "string"
+    },
+    "schedule": {
+      "type": "string"
+    },
+    "platform": {
+      "type": "string"
+    },
+    "batch": {
+      "type": "string"
+    },
+    "videoTime": {
+      "type": "string"
+    },
+    "access": {
+      "type": "string"
+    },
+    "resources": {
+      "type": "string"
+    },
+    "liveParts": {
+      "type": "string"
+    },
+    "recordedParts": {
+      "type": "string"
+    },
+    "instructor": {
+      "type": "string",
+      "description": "Key of a teacher record"
+    },
+    "prerequisites": {
+      "type": "string"
+    },
+    "benefits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "outcomes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "curriculum": {
       "type": "array",
-      "items": { "type": "object", "required": ["h", "d"], "properties": { "h": { "type": "string" }, "d": { "type": "string" } } }
+      "items": {
+        "type": "object",
+        "required": [
+          "h"
+        ],
+        "properties": {
+          "h": {
+            "type": "string"
+          },
+          "d": {
+            "type": "string"
+          },
+          "ar": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Arabic book titles, rendered RTL in Al Qalam"
+          },
+          "chips": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Short Arabic topics shown as chips (prefixed \"قِصَصٌ فِي\")"
+          }
+        }
+      }
     },
-    "liveUrl": { "type": "string", "format": "uri", "description": "Existing live URL. Must stay reachable." }
+    "liveUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "Existing live URL. Must stay reachable."
+    },
+    "audience": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Who the course is for (list)"
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Admission eligibility and conditions"
+    },
+    "fees": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Fee breakdown lines, shown as written"
+    },
+    "extras": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Optional extra learning offered"
+    }
   },
   "allOf": [
-    { "if": { "properties": { "delivery": { "const": "recorded" } } }, "then": { "required": ["lessons"] } },
-    { "if": { "properties": { "delivery": { "const": "hybrid" } } }, "then": { "required": ["liveParts", "recordedParts"] } },
-    { "if": { "properties": { "category": { "const": "long" } } }, "then": { "required": ["duration"] } },
-    { "if": { "properties": { "delivery": { "enum": ["live", "personal"] } } }, "then": { "anyOf": [ { "required": ["schedule"] }, { "required": ["duration"] } ] } }
+    {
+      "if": {
+        "properties": {
+          "delivery": {
+            "const": "recorded"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "lessons"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "delivery": {
+            "const": "hybrid"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "liveParts",
+          "recordedParts"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "category": {
+            "const": "long"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "duration"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "delivery": {
+            "enum": [
+              "live",
+              "personal"
+            ]
+          }
+        }
+      },
+      "then": {
+        "anyOf": [
+          {
+            "required": [
+              "schedule"
+            ]
+          },
+          {
+            "required": [
+              "duration"
+            ]
+          }
+        ]
+      }
+    }
   ]
 }
