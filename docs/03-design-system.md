@@ -128,3 +128,10 @@ The first preview's colours, kept flat (its pastel gradients are left out, as th
 ## Default palette: "গ্রেডিয়েন্ট" (first preview's look)
 
 `?palette=gradient` (or the গ্রেডিয়েন্ট button). Clipio colours plus the first preview's effects: dark navy header and hero with a blue/violet glow, pastel gradient tiles (course fallback covers, level band, book panel), soft gradient section backgrounds, glowing CTA box. The owner chose this as the default on 2026-12-17, waiving the Master Brief's "no gradients / no glass" rule (D-20).
+
+## Floating buttons (added 2026-12-17, owner request)
+
+Bottom right on every page, above the page content (z-index below the mobile menu):
+- **Scroll arrow** (44px circle): points down ("সবার নিচে যান") while scrolling down or near the top, and up ("সবার উপরে যান") while scrolling up or near the bottom. Click scrolls smoothly (instantly under reduced motion). Hidden on very short pages.
+- **WhatsApp pill**: green, with the small two-line label "যেকোনো প্রয়োজনে / হোয়াটসঅ্যাপ করুন". Its link is filled from the site's WhatsApp setting (`data-wa`), so the number is not repeated in markup.
+The footer has extra bottom padding so the buttons never cover footer text.
