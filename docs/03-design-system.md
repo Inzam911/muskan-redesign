@@ -10,6 +10,10 @@ A premium educational institution, not an app. That means:
 - no gradients, glassmorphism, blobs, heavy shadows or multi-coloured cards;
 - one shortcut navigation only (the old duplicate icon row is removed).
 
+## Default (owner decision 2026-12-17)
+
+The site opens with the **গ্রেডিয়েন্ট** palette in **night mode**. Visitors can switch to day mode (white) with the theme button; the choice is remembered (`mk-theme-v2`). The teal tables below document the original Master Brief palette, which is kept only for comparison (`?palette=teal`). See D-20.
+
 ## Colour
 
 | Token | Light | Dark | Use |
@@ -120,3 +124,7 @@ The first preview's colours, kept flat (its pastel gradients are left out, as th
 | `--c-teal-ink` | `#1F55E0` | `#86A8FF` |
 | `--c-deep` | `#070B18` | `#161C30` |
 | `--c-border` | `#E8EAEF` | `#232836` |
+
+## Default palette: "গ্রেডিয়েন্ট" (first preview's look)
+
+`?palette=gradient` (or the গ্রেডিয়েন্ট button). Clipio colours plus the first preview's effects: dark navy header and hero with a blue/violet glow, pastel gradient tiles (course fallback covers, level band, book panel), soft gradient section backgrounds, glowing CTA box. The owner chose this as the default on 2026-12-17, waiving the Master Brief's "no gradients / no glass" rule (D-20).

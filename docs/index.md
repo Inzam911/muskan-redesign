@@ -31,5 +31,7 @@ Preview: [home](../) · [all courses](../courses.html) · [course detail example
 
 ## Change log
 
+- 2026-12-17: Owner decision: gradient palette is the default and the site opens in night mode; day mode (white) is one tap away (D-20).
+
 - 2026-12-17: Hero is now a 7-slide overview (academy, short live, long-term, personal, recorded, books, level test), designed mobile-first. Add `?slide=N` to open a given slide.
 - 2026-12-17: Home reworked to be clean and factual (who we are, courses, books, about, reviews, FAQ, contact). Self-hosted the academy's Hind Siliguri (June 2025) and Al Qalam fonts.

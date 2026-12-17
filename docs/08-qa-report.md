@@ -67,8 +67,8 @@ Screenshots pin the slider to slide 1 (`?slide=1`). Full-page captures are in `s
 | Item | Status |
 |---|---|
 | Real content only; no placeholders, fake prices, teachers or numbers | Done. Fields without data are hidden |
-| Premium, calm look; no gradients, pills, glass; one navigation row | Done |
-| Teal palette, light and dark | Done; two tokens darkened for AA contrast (see 03) |
+| Premium, calm look; one navigation row; no pills | Done. Gradients and the blurred header are back by owner decision (D-20) |
+| Colour palette, light and dark | Owner chose the gradient palette as default with night mode first (D-20); teal kept for comparison |
 | Hind Siliguri for Bangla, Al Qalam for Arabic | Done; both files supplied by the academy and self-hosted |
 | Header: nav, language, theme, account, cart; drawer on mobile | Done |
 | Home: slider (academy, short live, long-term, personal, recorded, books, level test), courses, level test, books, about & teachers, reviews, FAQ, contact | Done; reworked 2026-12-17 to be factual and mobile-first |
