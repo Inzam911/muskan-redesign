@@ -177,7 +177,7 @@
       btn.addEventListener('click', function(){
         var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         root.setAttribute('data-theme', next);
-        try{ localStorage.setItem('mk-theme', next); }catch(e){}
+        try{ localStorage.setItem('mk-theme-v2', next); }catch(e){}
         syncTheme();
       });
     });
@@ -337,7 +337,7 @@
     btns.forEach(function(b){ b.addEventListener('click', function(){
       var v = b.getAttribute('data-palette-set');
       if(v === 'teal') document.documentElement.removeAttribute('data-palette'); else document.documentElement.setAttribute('data-palette', v);
-      try{ localStorage.setItem('mk-palette', v); }catch(e){}
+      try{ localStorage.setItem('mk-palette-v2', v); }catch(e){}
       mark();
     }); });
     mark();
