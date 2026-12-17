@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://inzam911.github.io/muskan-redesign/schema/book.schema.json",
+  "title": "Muskan book (presentation layer over a WooCommerce product)",
+  "type": "object",
+  "required": ["wcId", "title", "type", "price", "cover"],
+  "properties": {
+    "wcId": { "type": "integer", "description": "Existing WooCommerce product ID; price and checkout come from here" },
+    "title": { "type": "string" },
+    "type": { "type": "string", "examples": ["ই-বুক (PDF)"] },
+    "pages": { "type": "string" },
+    "price": {
+      "type": "object",
+      "required": ["amount"],
+      "properties": {
+        "amount": { "type": "number", "exclusiveMinimum": 0 },
+        "regular": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "cover": { "type": "string", "format": "uri" },
+    "sample": { "type": "string", "format": "uri" },
+    "series": { "type": "string" },
+    "featured": { "type": "boolean" }
+  }
+}
