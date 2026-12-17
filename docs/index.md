@@ -31,6 +31,8 @@ Preview: [home](../) · [all courses](../courses.html) · [course detail example
 
 ## Change log
 
+- 2026-12-17: Arabic Literature and Diploma pages filled from the owner's syllabus booklet (audience, eligibility, syllabus with Arabic titles, schedule, fees, extras, notes). New home section "কোন কোর্সটি আপনার জন্য?" with a one-question decision and a detailed difference table; slide 3 links to it; course pages link to each other (D-21). Floating scroll-arrow and WhatsApp buttons.
+
 - 2026-12-17: Owner decision: gradient palette is the default and the site opens in night mode; day mode (white) is one tap away (D-20).
 
 - 2026-12-17: Hero is now a 7-slide overview (academy, short live, long-term, personal, recorded, books, level test), designed mobile-first. Add `?slide=N` to open a given slide.

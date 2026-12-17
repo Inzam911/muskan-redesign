@@ -135,3 +135,8 @@ Bottom right on every page, above the page content (z-index below the mobile men
 - **Scroll arrow** (44px circle): points down ("সবার নিচে যান") while scrolling down or near the top, and up ("সবার উপরে যান") while scrolling up or near the bottom. Click scrolls smoothly (instantly under reduced motion). Hidden on very short pages.
 - **WhatsApp pill**: green, with the small two-line label "যেকোনো প্রয়োজনে / হোয়াটসঅ্যাপ করুন". Its link is filled from the site's WhatsApp setting (`data-wa`), so the number is not repeated in markup.
 The footer has extra bottom padding so the buttons never cover footer text.
+
+## "কোন কোর্সটি আপনার জন্য?" (one-year tracks)
+
+Home section right after the slider (`#which-course`), rendered from `MK_TRACKS` in data.js:
+two cards (Arabic Literature: "আরবি জানা থাকলে"; Diploma: "শূন্য থেকে শুরু") with duration, days and monthly fee; a one-question decision (finished "এসো আরবি শিখি" or equivalent? yes → Literature, no/unsure → Diploma or the level test); and a detailed difference table that becomes stacked labelled blocks under 768px. Both course pages show a short hint box linking to the other course and to this section. Slide 3 links here.
