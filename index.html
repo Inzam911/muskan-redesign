@@ -1,24 +1,23 @@
 <!DOCTYPE html>
-<html lang="bn" data-theme="light">
+<html lang="bn" data-theme="dark" data-palette="gradient">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>মুসকান এরাবিক একাডেমি | অনলাইন আরবি কোর্স ও বই</title>
 <meta name="description" content="বাংলাভাষী শিক্ষার্থীদের জন্য আরবি ভাষা শেখার একটি সুসংগঠিত প্রতিষ্ঠান: লাইভ ও রেকর্ডেড কোর্স, নিজস্ব বই ও ফ্রি লেভেল টেস্ট।">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#F8FAF8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F1918" media="(prefers-color-scheme: dark)">
-<script>(function(){try{var q=(location.search.match(/[?&]theme=(light|dark)/)||[])[1];var t=q||localStorage.getItem('mk-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);var pq=(location.search.match(/[?&]palette=(clipio|gradient|teal)/)||[])[1];var pl=pq||localStorage.getItem('mk-palette');if(pq)localStorage.setItem('mk-palette',pq);if(pl==='clipio'||pl==='gradient')document.documentElement.setAttribute('data-palette',pl);}catch(e){}})();</script>
+<meta name="theme-color" content="#070B18">
+<script>(function(){try{var d=document.documentElement;var q=(location.search.match(/[?&]theme=(light|dark)/)||[])[1];var t=q||localStorage.getItem('mk-theme-v2')||'dark';d.setAttribute('data-theme',t);var pq=(location.search.match(/[?&]palette=(clipio|gradient|teal)/)||[])[1];if(pq)localStorage.setItem('mk-palette-v2',pq);var pl=pq||localStorage.getItem('mk-palette-v2')||'gradient';if(pl==='teal')d.removeAttribute('data-palette');else d.setAttribute('data-palette',pl);}catch(e){}})();</script>
 <link rel="preconnect" href="https://muskanarabic.com">
 <link rel="preload" href="assets/fonts/hind-siliguri-regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/hind-siliguri-bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=20261217e">
-<link rel="stylesheet" href="assets/css/site.css?v=20261217e">
+<link rel="stylesheet" href="assets/css/tokens.css?v=20261217f">
+<link rel="stylesheet" href="assets/css/site.css?v=20261217f">
 <link rel="preload" as="image" href="https://muskanarabic.com/mk-basic-conversation-poster.webp" fetchpriority="high">
 </head>
 <body>
 <a class="skip" href="#main">মূল অংশে যান</a>
-<p class="preview-bar">ডিজাইন প্রিভিউ · লাইভ সাইটে কোনো পরিবর্তন হয়নি · <a href="docs/">ডকুমেন্টেশন</a><span class="palette-switch" role="group" aria-label="রঙের বিকল্প"><button type="button" data-palette-set="teal">টিল</button><button type="button" data-palette-set="clipio">ক্লিপিও</button><button type="button" data-palette-set="gradient">গ্রেডিয়েন্ট</button></span></p>
+<p class="preview-bar">ডিজাইন প্রিভিউ · লাইভ সাইটে কোনো পরিবর্তন হয়নি · <a href="docs/">ডকুমেন্টেশন</a><span class="palette-switch" role="group" aria-label="রঙের বিকল্প"><button type="button" data-palette-set="gradient">গ্রেডিয়েন্ট (মূল)</button><button type="button" data-palette-set="clipio">ক্লিপিও</button><button type="button" data-palette-set="teal">টিল</button></span></p>
 <header class="header">
   <div class="wrap header__in">
     <a class="brand" href="index.html" aria-label="মুসকান এরাবিক একাডেমি, হোম">
@@ -333,7 +332,7 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/data.js?v=20261217e"></script>
-<script src="assets/js/app.js?v=20261217e"></script>
+<script src="assets/js/data.js?v=20261217f"></script>
+<script src="assets/js/app.js?v=20261217f"></script>
 </body>
 </html>
