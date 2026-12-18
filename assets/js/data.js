@@ -48,7 +48,7 @@
     a: {slug:'arabic-literature', name:'আরবি সাহিত্য বিভাগ', tag:'আরবি জানা থাকলে', ar:'الأَدَب',
         lead:'যাঁরা আরবির প্রাথমিক জ্ঞান রাখেন এবং উচ্চতর আরবি, সাহিত্যসমৃদ্ধ ভাষা, সাবলীল কথোপকথন ও শুদ্ধ ভাষাচর্চা চান।',
         days:'রবি, মঙ্গল ও বৃহস্পতি'},
-    b: {slug:'diploma-arabic', name:'ডিপ্লোমা ইন এরাবিক', tag:'শূন্য থেকে শুরু', ar:'دِبْلُوم',
+    b: {slug:'diploma-arabic', image:{src:LIVE + '/wp-content/plugins/muskan-shop-ui/assets/mk-diploma-arabic-poster.jpg', w:1200, h:675}, name:'ডিপ্লোমা ইন এরাবিক', tag:'শূন্য থেকে শুরু', ar:'دِبْلُوم',
         lead:'যাঁরা একেবারে শূন্য থেকে শুরু করবেন, অথবা আগে পড়েছেন কিন্তু ভিত্তি এখনো মজবুত নয়।',
         days:'শনি, সোম ও বুধ'},
     rows: [
@@ -198,7 +198,7 @@
       notes:['কোর্সটি কওমি মাদরাসার শিক্ষাবর্ষের সঙ্গে মিল রেখে চলে; পরীক্ষা ও ছুটি একই সময়ে হয়।','লাইভ ক্লাসের বাইরে প্রতিদিন নিজের সময়ে দৈনিক পাঠ আদায় করতে হবে।','পুরো কোর্স শেষ করে চূড়ান্ত পরীক্ষায় উত্তীর্ণ হলে সার্টিফিকেট, সঙ্গে বিনামূল্যে একটি স্কিল ট্রেনিং (যেমন গ্রাফিক ডিজাইন বা ভিডিও এডিটিংয়ের বেসিক)।','সর্বাবস্থায় আদব ও শালীনতা বজায় রাখা প্রধান শর্ত। কোনো উস্তাদের সঙ্গে বেয়াদবি বা অনৈতিক কাজে জড়ালে একাডেমি ভর্তি বাতিল করতে পারে।','সিলেবাস চূড়ান্ত নয়; প্রয়োজনে পরিবর্তন ও পরিমার্জন হতে পারে।']
     },
     {
-      slug:'reading-club', status:'published', featured:false, order:8,
+      slug:'reading-club', image:{src:LIVE + '/wp-content/plugins/muskan-shop-ui/assets/mk-reading-club-poster.jpg', w:1200, h:675}, status:'published', featured:false, order:8,
       title:'এরাবিক রিডিং ক্লাব', category:'long', delivery:'recorded', typeLabel:'সাপ্তাহিক ক্লাব',
       short:'প্রতি সপ্তাহে একটি নির্বাচিত আরবি গল্পের বই, নিজের সুবিধামতো সময়ে পড়ার একটি সুশৃঙ্খল ক্লাব।',
       duration:'১ বছর', classes:'বছরে ৫২টি নির্বাচিত বই', resources:'সাপ্তাহিক PDF · ৩০টি অতিরিক্ত PDF জয়েনিং বোনাস',
@@ -209,29 +209,29 @@
       notes:['এটি কোনো কোর্স নয়। কোনো বই পড়িয়ে দেওয়া হবে না, পড়তে হবে আপনাকেই।','আমরা বই নির্বাচন করব, PDF সরবরাহ করব এবং প্রয়োজনীয় দিকনির্দেশনা দেব।']
     },
     /* ---- recorded ---- */
-    {slug:'basic-arabic-language', status:'published', order:9, title:'বেসিক আরবি ভাষা শিক্ষা কোর্স', category:'recorded', delivery:'recorded',
+    {slug:'basic-arabic-language', image:{src:LIVE + '/wp-content/plugins/muskan-shop-ui/assets/mk-basic-arabic-language-poster.jpg', w:1200, h:675}, status:'published', order:9, title:'বেসিক আরবি ভাষা শিক্ষা কোর্স', category:'recorded', delivery:'recorded',
       short:'শুরু থেকে আরবি ভাষার মূল বিষয়গুলো ধাপে ধাপে শেখানো হবে।', lessons:'৪৮টি রেকর্ডেড ক্লাস',
       price:{mode:'fixed', amount:2500}, enrol:{url:waEnrol('বেসিক আরবি ভাষা শিক্ষা কোর্স'), kind:'whatsapp'}, liveUrl:LIVE+'/course-basic-arabic-language.html', fallbackAr:'أَسَاسِيَّات'},
-    {slug:'arabic-speaking', status:'published', order:10, title:'অ্যারাবিক স্পোকেন কোর্স', category:'recorded', delivery:'recorded',
+    {slug:'arabic-speaking', image:{src:LIVE + '/wp-content/plugins/muskan-shop-ui/assets/mk-arabic-speaking-poster.jpg', w:1200, h:675}, status:'published', order:10, title:'অ্যারাবিক স্পোকেন কোর্স', category:'recorded', delivery:'recorded',
       short:'আরবি কথা বলার অনুশীলনের জন্য ২০টি রেকর্ডেড ক্লাস, সাথে PDF শিট।', lessons:'২০টি রেকর্ডেড ক্লাস', resources:'PDF শিট',
       price:{mode:'fixed', amount:2000}, enrol:{url:waEnrol('অ্যারাবিক স্পোকেন কোর্স'), kind:'whatsapp'}, liveUrl:LIVE+'/course-arabic-speaking.html', fallbackAr:'مُحَادَثَة'},
-    {slug:'media-arabic', status:'published', order:11, title:'মিডিয়া আরবি শিক্ষা কোর্স', category:'recorded', delivery:'recorded',
+    {slug:'media-arabic', image:{src:LIVE + '/wp-content/plugins/muskan-shop-ui/assets/mk-media-arabic-poster.jpg', w:1200, h:675}, status:'published', order:11, title:'মিডিয়া আরবি শিক্ষা কোর্স', category:'recorded', delivery:'recorded',
       short:'মিডিয়ার আরবি ভাষা নিয়ে ২৫টি রেকর্ডেড ক্লাস।', lessons:'২৫টি রেকর্ডেড ক্লাস',
       price:{mode:'fixed', amount:3000}, enrol:{url:waEnrol('মিডিয়া আরবি শিক্ষা কোর্স'), kind:'whatsapp'}, liveUrl:LIVE+'/course-media-arabic.html', fallbackAr:'الإِعْلَام'},
-    {slug:'arabic-grammar-nahu', status:'published', order:12, title:'বেসিক আরবি ব্যাকরণ (নাহু)', category:'recorded', delivery:'recorded',
+    {slug:'arabic-grammar-nahu', image:{src:LIVE + '/wp-content/plugins/muskan-shop-ui/assets/mk-arabic-grammar-nahu-poster.jpg', w:1200, h:675}, status:'published', order:12, title:'বেসিক আরবি ব্যাকরণ (নাহু)', category:'recorded', delivery:'recorded',
       short:'আরবি বাক্য গঠনের নিয়ম (নাহু) সহজভাবে শেখানো হয়।', lessons:'২২টি ক্লাস', videoTime:'মোট ১৫ ঘণ্টা', access:'এক বছর অ্যাক্সেস',
       price:{mode:'fixed', amount:299, regular:3000}, enrol:{url:waEnrol('বেসিক আরবি ব্যাকরণ (নাহু)'), kind:'whatsapp'}, liveUrl:LIVE+'/course-arabic-grammar-nahu.html', fallbackAr:'النَّحْو',
       notes:['কোর্সের কিতাব: «সহজে নাহব শিখব»।']},
-    {slug:'sarf', status:'published', order:13, title:'প্রায়োগিক সরফ কোর্স', category:'recorded', delivery:'recorded',
+    {slug:'sarf', image:{src:LIVE + '/wp-content/plugins/muskan-shop-ui/assets/mk-sarf-poster.jpg', w:1200, h:675}, status:'published', order:13, title:'প্রায়োগিক সরফ কোর্স', category:'recorded', delivery:'recorded',
       short:'আরবি শব্দের গঠন ও রূপান্তরের নিয়ম (সরফ) ধাপে ধাপে শেখানো হয়।', lessons:'২০টি ক্লাস', videoTime:'মোট ১৬ ঘণ্টা', access:'লাইফটাইম অ্যাক্সেস', resources:'নিজস্ব শিট',
       price:{mode:'fixed', amount:1500, regular:3000}, enrol:{url:waEnrol('প্রায়োগিক সরফ কোর্স'), kind:'whatsapp'}, liveUrl:LIVE+'/course-sarf.html', fallbackAr:'الصَّرْف'},
-    {slug:'balagha', status:'published', order:14, title:'সহজ বালাগাত শিক্ষা কোর্স', category:'recorded', delivery:'recorded',
+    {slug:'balagha', image:{src:LIVE + '/wp-content/plugins/muskan-shop-ui/assets/mk-balagha-poster.jpg', w:1200, h:675}, status:'published', order:14, title:'সহজ বালাগাত শিক্ষা কোর্স', category:'recorded', delivery:'recorded',
       short:'আরবি বালাগাত অর্থাৎ কথার প্রকাশভঙ্গি ও সৌন্দর্যের নিয়ম সহজভাবে শেখানো হয়।', lessons:'৭২টি ভিডিও ক্লাস', access:'লাইফটাইম অ্যাক্সেস', resources:'নিজস্ব শিট',
       price:{mode:'fixed', amount:1500, regular:5000}, enrol:{url:waEnrol('সহজ বালাগাত শিক্ষা কোর্স'), kind:'whatsapp'}, liveUrl:LIVE+'/course-balagha.html', fallbackAr:'البَلَاغَة'},
-    {slug:'basic-writing', status:'published', order:15, title:'বেসিক আরবি লেখালেখি কোর্স', category:'recorded', delivery:'recorded',
+    {slug:'basic-writing', image:{src:LIVE + '/wp-content/plugins/muskan-shop-ui/assets/mk-basic-writing-poster.jpg', w:1200, h:675}, status:'published', order:15, title:'বেসিক আরবি লেখালেখি কোর্স', category:'recorded', delivery:'recorded',
       short:'আরবি বর্ণ ও লেখার প্রাথমিক অনুশীলনের জন্য ৩টি রেকর্ডেড ক্লাস।', lessons:'৩টি রেকর্ডেড ক্লাস',
       price:{mode:'fixed', amount:200}, enrol:{url:waEnrol('বেসিক আরবি লেখালেখি কোর্স'), kind:'whatsapp'}, liveUrl:LIVE+'/course-basic-writing.html', fallbackAr:'الكِتَابَة'},
-    {slug:'arabic-handwriting', status:'published', order:16, title:'আরবি হাতের লেখা কোর্স', category:'recorded', delivery:'recorded',
+    {slug:'arabic-handwriting', image:{src:LIVE + '/wp-content/plugins/muskan-shop-ui/assets/mk-arabic-handwriting-poster.jpg', w:1200, h:675}, status:'published', order:16, title:'আরবি হাতের লেখা কোর্স', category:'recorded', delivery:'recorded',
       short:'আরবির বহুল ব্যবহৃত লিপি খাত্তে নাসখ সুন্দর ও পরিপাটি করে লেখার নিয়ম।', lessons:'১৩টি ক্লাস (প্রতিটি ৮–১২ মিনিট)', access:'৩ বছর অ্যাক্সেস', resources:'প্রতি ক্লাসের PDF নোট',
       price:{mode:'fixed', amount:499, regular:1500}, enrol:{url:waEnrol('আরবি হাতের লেখা কোর্স'), kind:'whatsapp'}, liveUrl:LIVE+'/course-arabic-handwriting.html', fallbackAr:'خَطّ النَّسْخ'}
   ];
@@ -244,8 +244,8 @@
   ];
 
   window.MK_TEACHERS = {
-    director:{name:'ইনজামুল হক', role:'পরিচালক · আরবি ভাষার শিক্ষক', photo:img('director-photo.webp'),
-      bio:'হিফয আল-কুরআনের পর মাদানী নিসাব ও দাওরায়ে হাদীস সম্পন্ন করেছেন। ছয় বছর ধরে অনলাইন ও সরাসরি আরবি শিক্ষাদানে যুক্ত; আরবি আলাপন ও গল্পে গল্পে আরবি সিরিজসহ ২৮টি আরবি শেখার বই লিখেছেন।',
+    director:{name:'ইনজামুল হক', role:'পরিচালক · আরবি ভাষার শিক্ষক', photo:LIVE + '/wp-content/plugins/muskan-shop-ui/assets/mk-director-2.jpg',
+      bio:'২০১৩ সালে হিফযুল কুরআনের পর উত্তরার প্রসিদ্ধ প্রতিষ্ঠান বাইতুস সালামে মাদানী নেসাবে পড়াশোনা করেছেন; এরপর দাওরায়ে হাদীস সম্পন্ন করেছেন। ছয় বছর ধরে অনলাইন ও সরাসরি আরবি শিক্ষাদানে যুক্ত; আরবি আলাপন ও গল্পে গল্পে আরবি সিরিজসহ ২৮টি আরবি শেখার বই লিখেছেন।',
       url:'teacher.html#director'},
     enamul:{name:'ওস্তাদ এনামুল হাসান', role:'আরবি ভাষার শিক্ষক · ইমাম · খতিব', photo:img('mk-b30037691693.webp'),
       bio:'হিফয, দাওরায়ে হাদীস ও তাখাসসুস ফিল হাদীসের সনদধারী। ২০২৩ সাল থেকে আরবি ভাষা ও ইসলামী শিক্ষায় পাঠদান করছেন এবং মসজিদে ইমামতির দায়িত্ব পালন করছেন।',
