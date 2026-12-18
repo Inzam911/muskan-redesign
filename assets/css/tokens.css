@@ -11,7 +11,7 @@
 @font-face{font-family:"Hind Siliguri";src:url(../fonts/hind-siliguri-regular.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Hind Siliguri";src:url(../fonts/hind-siliguri-medium.woff) format("woff");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"Hind Siliguri";src:url(../fonts/hind-siliguri-bold.woff) format("woff");font-weight:600 700;font-style:normal;font-display:swap}
-@font-face{font-family:"Al Qalam";src:url(../fonts/al-qalam.woff) format("woff");font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:"Al Qalam";src:url(../fonts/al-qalam.woff) format("woff");font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200E-200F}
 
 :root{
   /* ---- colour: light ---- */
@@ -32,7 +32,7 @@
   --c-deep-accent:#F3E6C6;    /* light accent text on --c-deep panels */
 
   /* ---- type ---- */
-  --f-bn:"Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-bn:"Al Qalam","Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-ar:"Al Qalam","Noto Naskh Arabic",serif;
   --fs-h1:clamp(2.125rem,1.35rem + 2.6vw,3.625rem);   /* 34 → 58 */
   --fs-h2:clamp(1.6875rem,1.3rem + 1.2vw,2.375rem);   /* 27 → 38 */
