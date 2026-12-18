@@ -765,6 +765,12 @@ button{font:inherit;color:inherit}
 [data-palette="gradient"] .trust3,[data-palette="gradient"] .trust3 li{border-color:rgba(255,255,255,.12)}
 [data-palette="gradient"] .lvl{background:var(--g-p3);border-color:transparent}
 [data-palette="gradient"] .lvl__n{background:var(--c-surface);border-color:transparent;box-shadow:0 2px 8px rgba(20,30,80,.08)}
+/* level box: same faint glow + background marks as the other hero boxes (live 1.0.24) */
+.lvl{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(70% 85% at 50% -10%,color-mix(in srgb,var(--c-teal) 30%,transparent),transparent 70%),radial-gradient(45% 60% at 100% 110%,color-mix(in srgb,var(--c-teal) 16%,transparent),transparent 70%),var(--c-surface)}
+[data-palette="gradient"] .lvl{background:radial-gradient(70% 85% at 50% -10%,color-mix(in srgb,var(--c-teal) 30%,transparent),transparent 70%),radial-gradient(45% 60% at 100% 110%,color-mix(in srgb,var(--c-teal) 16%,transparent),transparent 70%),var(--g-p3)}
+.lvl::before,.lvl::after{position:absolute;z-index:-1;line-height:1;font-weight:700;color:var(--c-teal);opacity:.09;pointer-events:none;user-select:none}
+.lvl::before{content:"\0623";font-family:var(--f-ar);font-weight:400;font-size:clamp(120px,18vw,210px);left:-8px;bottom:-34px;transform:rotate(-12deg)}
+.lvl::after{content:"?";font-size:clamp(90px,13vw,160px);right:6px;top:-16px;transform:rotate(14deg)}
 [data-palette="gradient"] .lp--free{background:var(--g-p1);border-color:transparent}
 [data-palette="gradient"] .lp--free .lp__chips li{background:color-mix(in srgb,var(--c-surface) 60%,transparent)}
 .hero3 .slide{align-items:stretch}
