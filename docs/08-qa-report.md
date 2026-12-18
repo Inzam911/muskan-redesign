@@ -95,3 +95,17 @@ Screenshots pin the slider to slide 1 (`?slide=1`). Full-page captures are in `s
 ## 6. Confirmation
 
 **No production changes made.** The live site muskanarabic.com, its WordPress admin, database, WooCommerce settings, payment configuration, plugins and theme were not modified in any way. All work is in the public preview repository and on GitHub Pages.
+
+## 7. Addendum — 2026-12-18 completeness audit and small fixes
+
+Environment: local static server + headless Chrome for the screenshot/CTA checks below (reduced-motion emulated so scroll-reveal content is visible in full-page captures; theme set with the site's own `?theme=light|dark`). The GitHub Pages preview home, teacher and support pages were also opened and loaded with styling. Nothing here was run against live WordPress, checkout or payment gateways.
+
+| # | Check | How | Result |
+|---|---|---|---|
+| 1 | Root pages present | File listing | Pass — 16 pages: about, account, book-checkout, books, course, courses, enrol, faq, free, index, payment, policy, receipt, reviews, support, teacher. Cart is inside `assets/js/app.js`; there is no `cart.html` |
+| 2 | Local references (href/src, CSS `url()`, JS page/asset strings) | Script audit over all pages | Pass — 535 local references, none broken. External links were not fetched in this addendum |
+| 3 | Academy name spelling | Repo-wide grep for the old "আরবি" academy-name spelling after the fix | Pass — zero remaining; `teacher.html` and `about.html` now use "মুসকান এরাবিক একাডেমি" |
+| 4 | Teacher CTA buttons readable, dark and light | Computed styles in headless Chrome + screenshot inspection (desktop 1440, mobile 390) | Pass — email/phone: `color: rgb(255, 255, 255)` on transparent background over the dark CTA band; WhatsApp unchanged: `rgb(7, 11, 24)` on `rgb(255, 255, 255)`. Both readable in the dark screenshots |
+| 5 | New-page screenshots | Full-page captures, `screenshots/full/{support,account,receipt,teacher}-{desktop-1440,mobile-390}-{light,dark}.jpg` (16 files) | Done — no horizontal overflow at 1440px or 390px in either theme on the four pages; no console errors on support, account or receipt |
+| 6 | Teacher portrait images in local screenshots | Image load check during capture | **Not verified in this environment** — the two hot-linked portraits from muskanarabic.com failed to load here (`ERR_TUNNEL_CONNECTION_FAILED`, 4 of 6 images on the page; local logo/assets loaded). The teacher screenshots therefore show empty portrait frames and should be retaken where the live site is reachable |
+| 7 | Checkout, payments, student login, order e-mails | — | **Not tested** — unchanged from rows 15–20 above; account/receipt/support pages are previews, not wired to WooCommerce |

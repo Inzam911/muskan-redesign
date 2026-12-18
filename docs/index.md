@@ -31,6 +31,10 @@ Preview: [home](../) · [all courses](../courses.html) · [course detail example
 
 ## Change log
 
+- 2026-12-18: New pages: `support.html` (gift, scholarship and donation), `account.html` (student account / login preview) and `receipt.html` (money-receipt preview), with page heroes across the new-design content pages. Cart lives inside `assets/js/app.js` (there is no separate `cart.html`). Added the Bangla QR and academy logo images (`assets/img/bangla-qr.jpg`, `assets/img/logo.png`) and updated the design-system documentation ([03](03-design-system.md)).
+
+- 2026-12-18: Small fixes after a completeness audit: academy name spelling unified to "মুসকান এরাবিক একাডেমি" in `teacher.html` and `about.html`; dark-mode CTA band secondary buttons (email/phone on `teacher.html`) are readable again — the gradient-palette CTA colour rule no longer overrides `.btn--secondary`. Screenshots added for support, account, receipt and teacher pages (desktop 1440 and mobile 390, light and dark) in `screenshots/full/`. See the 2026-12-18 addendum in [08 QA report](08-qa-report.md).
+
 - 2026-12-17: Arabic Literature and Diploma pages filled from the owner's syllabus booklet (audience, eligibility, syllabus with Arabic titles, schedule, fees, extras, notes). New home section "কোন কোর্সটি আপনার জন্য?" with a one-question decision and a detailed difference table; slide 3 links to it; course pages link to each other (D-21). Floating scroll-arrow and WhatsApp buttons.
 
 - 2026-12-17: Owner decision: gradient palette is the default and the site opens in night mode; day mode (white) is one tap away (D-20).

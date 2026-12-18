@@ -451,7 +451,7 @@ button{font:inherit;color:inherit}
 [data-palette="gradient"] .ccard:nth-child(4n+2) .fallback-cover{background:var(--g-p2)}
 [data-palette="gradient"] .ccard:nth-child(4n+4) .fallback-cover{background:var(--g-p4)}
 [data-palette="gradient"] .cta-band{background:radial-gradient(80% 90% at 50% 120%,rgba(47,107,255,.8),transparent 70%),var(--g-hero)}
-[data-palette="gradient"] .cta-band .btn:not(.btn--ghost){color:#070B18}
+[data-palette="gradient"] .cta-band .btn:not(.btn--ghost):not(.btn--secondary){color:#070B18}
 
 /* ---- Floating buttons: scroll to bottom/top + WhatsApp ---- */
 .floats{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:40;display:flex;flex-direction:row;align-items:center;gap:4px;pointer-events:none}
