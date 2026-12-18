@@ -7,25 +7,26 @@
 <meta name="description" content="মুসকান এরাবিক একাডেমির স্বল্পমেয়াদী লাইভ, দীর্ঘমেয়াদী, পার্সোনাল ও রেকর্ডেড আরবি কোর্স।">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#070B18">
-<script>(function(){try{var d=document.documentElement;var q=(location.search.match(/[?&]theme=(light|dark)/)||[])[1];var t=q||localStorage.getItem('mk-theme-v2')||'dark';d.setAttribute('data-theme',t);var pq=(location.search.match(/[?&]palette=(clipio|gradient|teal)/)||[])[1];if(pq)localStorage.setItem('mk-palette-v2',pq);var pl=pq||localStorage.getItem('mk-palette-v2')||'gradient';if(pl==='teal')d.removeAttribute('data-palette');else d.setAttribute('data-palette',pl);}catch(e){}})();</script>
+<script>(function(){try{var d=document.documentElement;var q=(location.search.match(/[?&]theme=(light|dark)/)||[])[1];var t=q||localStorage.getItem('mk-theme-v2')||'dark';d.setAttribute('data-theme',t);d.setAttribute('data-palette',t==='light'?'clipio':'gradient');}catch(e){}})();</script>
 <link rel="preconnect" href="https://muskanarabic.com">
 <link rel="preload" href="assets/fonts/hind-siliguri-regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="assets/fonts/hind-siliguri-bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=20261217h">
-<link rel="stylesheet" href="assets/css/site.css?v=20261217h">
+<link rel="stylesheet" href="assets/css/tokens.css?v=20261219b">
+<link rel="stylesheet" href="assets/css/site.css?v=20261219b">
 </head>
 <body>
 <a class="skip" href="#main">মূল অংশে যান</a>
-<p class="preview-bar">ডিজাইন প্রিভিউ · লাইভ সাইটে কোনো পরিবর্তন হয়নি · <a href="docs/">ডকুমেন্টেশন</a><span class="palette-switch" role="group" aria-label="রঙের বিকল্প"><button type="button" data-palette-set="gradient">গ্রেডিয়েন্ট (মূল)</button><button type="button" data-palette-set="clipio">ক্লিপিও</button><button type="button" data-palette-set="teal">টিল</button></span></p>
+<p class="preview-bar">ডিজাইন প্রিভিউ · লাইভ সাইটে কোনো পরিবর্তন হয়নি · <a href="docs/">ডকুমেন্টেশন</a></p>
 <header class="header">
   <div class="wrap header__in">
     <a class="brand" href="index.html" aria-label="মুসকান এরাবিক একাডেমি, হোম">
-      <span class="brand__mark" aria-hidden="true">م</span>
+      <img class="brand__logo" src="assets/img/logo.png" width="40" height="40" alt="" aria-hidden="true">
       <span class="brand__name">মুসকান এরাবিক<small data-en="Arabic Academy">একাডেমি</small></span>
     </a>
     <nav class="nav" aria-label="প্রধান মেনু">
       <a href="index.html" data-nav="home" data-en="Home">হোম</a>
-      <a href="courses.html" data-nav="courses" aria-current="page" data-en="Courses">কোর্স</a>
+      <a href="courses.html#cat=live" data-nav-cat="live" data-en="Courses (live)">কোর্স (লাইভ)</a>
+      <a href="courses.html#cat=recorded" data-nav-cat="recorded" data-en="Courses (recorded)">কোর্স (রেকর্ডেড)</a>
       <a href="index.html#books" data-en="Books">বই</a>
       <a href="index.html#level" data-en="Level test">লেভেল টেস্ট</a>
       <a href="#" data-route="free" data-en="Free resources">ফ্রি রিসোর্স</a>
@@ -45,7 +46,7 @@
       <a class="icon-btn" href="#" data-route="cart" aria-label="কার্ট">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1L21 8H6.1"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg>
       </a>
-      <a class="btn btn--primary btn--sm" href="courses.html" data-en="Enrol">ভর্তি হোন</a>
+      <a class="btn btn--primary btn--sm" href="enrol.html" data-en="Enrol">ভর্তি হোন</a>
       <button class="icon-btn menu-btn" type="button" data-menu-open aria-controls="drawer" aria-expanded="false" aria-label="মেনু খুলুন">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -64,7 +65,8 @@
     </div>
     <nav aria-label="মোবাইল মেনু">
       <a href="index.html">হোম</a>
-      <a href="courses.html">কোর্স</a>
+      <a href="courses.html#cat=live">কোর্স (লাইভ)</a>
+      <a href="courses.html#cat=recorded">কোর্স (রেকর্ডেড)</a>
       <a href="index.html#books">বই</a>
       <a href="index.html#level">লেভেল টেস্ট</a>
       <a href="#" data-route="free">ফ্রি রিসোর্স</a>
@@ -73,24 +75,26 @@
       <a href="#contact">যোগাযোগ</a>
       <a href="#" data-route="account">আমার অ্যাকাউন্ট</a>
     </nav>
+    <div class="drawer__pal" role="group" aria-label="ওয়েবসাইটের রং">
+      <p class="pal__h">ওয়েবসাইটের রং</p>
+      <div class="drawer__sw">
+        <button type="button" data-palette-set="gradient"><span class="sw sw--gradient" aria-hidden="true"></span>গ্রেডিয়েন্ট</button>
+        <button type="button" data-palette-set="clipio"><span class="sw sw--clipio" aria-hidden="true"></span>ক্লিপিও</button>
+        <button type="button" data-palette-set="teal"><span class="sw sw--teal" aria-hidden="true"></span>টিল</button>
+      </div>
+    </div>
     <div class="drawer__tools">
       <button class="btn btn--secondary" type="button" data-lang-toggle>EN</button>
       <button class="btn btn--secondary" type="button" data-theme-toggle aria-pressed="false">থিম বদলান</button>
-      <a class="btn btn--primary" href="courses.html">ভর্তি হোন</a>
+      <a class="btn btn--primary" href="enrol.html">ভর্তি হোন</a>
     </div>
   </div>
 </div>
 <main id="main">
   <section class="section" style="padding-top:clamp(32px,5vw,64px)">
     <div class="wrap">
-      <nav class="crumbs" aria-label="অবস্থান" style="padding-top:0;margin-bottom:16px"><ol><li><a href="index.html">হোম</a></li><li aria-current="page">কোর্স</li></ol></nav>
-      <div class="sec-head">
-        <div>
-          <span class="eyebrow">সব কোর্স</span>
-          <h1 class="h2" style="font-size:var(--fs-h2)">মুসকান এরাবিক একাডেমির কোর্সসমূহ</h1>
-          <p>লাইভ, দীর্ঘমেয়াদী, পার্সোনাল ও রেকর্ডেড, সব কোর্স এক জায়গায়। ঠিক কোনটি দিয়ে শুরু করবেন বুঝতে না পারলে আগে <a class="link" href="#" data-route="level">ফ্রি লেভেল টেস্ট</a> দিন।</p>
-        </div>
-      </div>
+      <nav class="crumbs" aria-label="অবস্থান" style="padding-top:0;margin-bottom:16px;display:flex;justify-content:center"><ol><li><a href="index.html">হোম</a></li><li aria-current="page">কোর্স</li></ol></nav>
+      <div class="qa-hero ph-hero"><span class="qa-hero__mark qa-hero__mark--a" aria-hidden="true">د</span><span class="qa-hero__mark qa-hero__mark--b" aria-hidden="true">ر</span><span class="qa-hero__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.5v5l4-2.5z"/></svg></span><span class="eyebrow qa-hero__eye">সব কোর্স</span><span class="qa-hero__ar" lang="ar" dir="rtl">دَوْرَاتُنَا</span><h1 class="qa-hero__h">মুসকান এরাবিক একাডেমির কোর্সসমূহ</h1><p class="qa-hero__lead">লাইভ, দীর্ঘমেয়াদী, পার্সোনাল ও রেকর্ডেড, সব কোর্স এক জায়গায়। ঠিক কোনটি দিয়ে শুরু করবেন বুঝতে না পারলে আগে <a class="link" href="#" data-route="level">ফ্রি লেভেল টেস্ট</a> দিন।</p></div>
       <p class="notice" style="margin-bottom:20px"><b>এক বছর মেয়াদী কোর্স খুঁজছেন?</b> আরবি জানা থাকলে <a class="link" href="course.html?c=arabic-literature">আরবি সাহিত্য বিভাগ</a>, শূন্য থেকে শুরু করলে <a class="link" href="course.html?c=diploma-arabic">ডিপ্লোমা ইন এরাবিক</a>। <a class="link" href="index.html#which-course">দুটির পার্থক্য দেখুন</a></p>
       <div class="filter" data-filter role="group" aria-label="কোর্সের ধরন" style="margin-bottom:28px;width:fit-content"></div>
       <div class="grid-courses" data-courses aria-live="polite"></div>
@@ -101,7 +105,7 @@
   <div class="wrap">
     <div class="footer__grid">
       <div>
-        <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">م</span><span class="brand__name">মুসকান এরাবিক<small>একাডেমি</small></span></a>
+        <a class="brand" href="index.html"><img class="brand__logo" src="assets/img/logo.png" width="40" height="40" alt="" aria-hidden="true"><span class="brand__name">মুসকান এরাবিক<small>একাডেমি</small></span></a>
         <p class="footer__about">বাংলাভাষী শিক্ষার্থীদের জন্য আরবি ভাষা শেখার একটি সুসংগঠিত প্রতিষ্ঠান।</p>
       </div>
       <div>
@@ -111,7 +115,7 @@
           <li><a href="courses.html#cat=long">দীর্ঘমেয়াদী</a></li>
           <li><a href="courses.html#cat=personal">পার্সোনাল</a></li>
           <li><a href="courses.html#cat=recorded">রেকর্ডেড</a></li>
-          <li><a href="#" data-route="scholarship">স্কলারশিপ ও উপহার</a></li>
+          <li><a href="#" data-route="scholarship">উপহার, স্কলারশিপ ও ডোনেশন</a></li>
         </ul>
       </div>
       <div>
@@ -137,31 +141,31 @@
       <div>
         <h2 data-en="Contact">যোগাযোগ</h2>
         <ul>
-          <li><a href="#" data-wa target="_blank" rel="noopener">হোয়াটসঅ্যাপ: +৮৮০ ১৮৪১-০৩২৫৯৭</a></li>
-          <li><a href="#" data-tel>ফোন: +৮৮০ ১৮৪১-০৩২৫৯৭</a></li>
+          <li><a href="#" data-wa target="_blank" rel="noopener">হোয়াটসঅ্যাপ ও কল: <span lang="en" dir="ltr">+880 1841-032597</span></a></li>
           <li><a href="#" data-mail>muskanarabicacademy@gmail.com</a></li>
           <li><a href="#" data-community target="_blank" rel="noopener">হোয়াটসঅ্যাপ কমিউনিটি</a></li>
         </ul>
-        <p class="footer__pay">পেমেন্ট: বিকাশ · নগদ · রকেট · উপায় · ব্যাংক</p>
+        <p class="footer__pay"><a href="#" data-route="payment">পেমেন্ট: বিকাশ · নগদ · রকেট · উপায় · ব্যাংক</a></p>
       </div>
     </div>
     <div class="footer__bottom">
-      <span>© <span data-year></span> মুসকান এরাবিক একাডেমি</span>
-      <span>কোর্স ম্যাটেরিয়াল শুধু নিজের শেখার জন্য</span>
+      <span>© <span lang="en">2026–27</span> মুসকান এরাবিক একাডেমি</span>
+      <span class="credit">Designed by <a href="https://inzamulhaque.com" target="_blank" rel="noopener">Inzamul Haque</a></span>
     </div>
   </div>
 </footer>
 <div class="floats">
   <button type="button" class="fab fab--scroll" data-scroll-fab aria-label="সবার নিচে যান" title="সবার নিচে যান">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+    <svg class="fab__ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="fab__track" cx="18" cy="18" r="16.5"/><circle class="fab__prog" cx="18" cy="18" r="16.5" pathLength="100" data-scroll-prog/></svg>
+    <svg class="fab__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10l4.5 4.5 4.5-4.5"/></svg>
   </button>
   <a class="fab fab--wa" data-wa href="#" target="_blank" rel="noopener" aria-label="যেকোনো প্রয়োজনে হোয়াটসঅ্যাপে মেসেজ দিন">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.8l5.1-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.1 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1c0 1.2.9 2.4 1 2.6.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></svg>
-    <span class="fab__label">যেকোনো প্রয়োজনে<b>হোয়াটসঅ্যাপ করুন</b></span>
+    <span class="fab__label"><small>যেকোনো প্রয়োজনে</small>হোয়াটসঅ্যাপ করুন</span>
   </a>
 </div>
 
-<script src="assets/js/data.js?v=20261217h"></script>
-<script src="assets/js/app.js?v=20261217h"></script>
+<script src="assets/js/data.js?v=20261219b"></script>
+<script src="assets/js/app.js?v=20261219b"></script>
 </body>
 </html>
