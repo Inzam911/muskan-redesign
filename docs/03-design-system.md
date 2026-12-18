@@ -12,7 +12,7 @@ A premium educational institution, not an app. That means:
 
 ## Default (owner decision 2026-12-17)
 
-The site opens with the **গ্রেডিয়েন্ট** palette in **night mode**. Visitors can switch to day mode (white) with the theme button; the choice is remembered (`mk-theme-v2`). The teal tables below document the original Master Brief palette, which is kept only for comparison (`?palette=teal`). See D-20.
+The site opens with the **গ্রেডিয়েন্ট** palette in **night mode**. Visitors can switch to day mode (white) with the theme button; the choice is remembered (`mk-theme-v2`). The owner decided on 2026-12-17 to keep all three palettes (গ্রেডিয়েন্ট, ক্লিপিও, টিল) on the real site so visitors can choose; গ্রেডিয়েন্ট stays the default. The teal tables below document the original Master Brief palette (`?palette=teal`). See D-20.
 
 ## Colour
 
@@ -132,11 +132,56 @@ The first preview's colours, kept flat (its pastel gradients are left out, as th
 ## Floating buttons (added 2026-12-17, owner request)
 
 Bottom right on every page, above the page content (z-index below the mobile menu):
-- **Scroll arrow** (44px circle): points down ("সবার নিচে যান") while scrolling down or near the top, and up ("সবার উপরে যান") while scrolling up or near the bottom. Click scrolls smoothly (instantly under reduced motion). Hidden on very short pages.
-- **WhatsApp pill**: green, with the small two-line label "যেকোনো প্রয়োজনে / হোয়াটসঅ্যাপ করুন". Its link is filled from the site's WhatsApp setting (`data-wa`), so the number is not repeated in markup.
+- **Scroll button** (to the right of the WhatsApp pill, same row): 34px frosted-glass circle with a thin chevron and a fine blue ring that fills with scroll progress; the chevron flips up or down: points down ("সবার নিচে যান") while scrolling down or near the top, and up ("সবার উপরে যান") while scrolling up or near the bottom. Click scrolls smoothly (instantly under reduced motion). Hidden on very short pages.
+- **WhatsApp pill**: very small (26px), site-blue gradient, label in two lines: "যেকোনো প্রয়োজনে" small and thin on top, "হোয়াটসঅ্যাপ করুন" 9px bold below (owner asked for smaller and site colours). Its link is filled from the site's WhatsApp setting (`data-wa`), so the number is not repeated in markup.
 The footer has extra bottom padding so the buttons never cover footer text.
 
 ## "কোন কোর্সটি আপনার জন্য?" (one-year tracks)
 
 Home section right after the slider (`#which-course`), rendered from `MK_TRACKS` in data.js:
 two cards (Arabic Literature: "আরবি জানা থাকলে"; Diploma: "শূন্য থেকে শুরু") with duration, days and monthly fee; a one-question decision (finished "এসো আরবি শিখি" or equivalent? yes → Literature, no/unsure → Diploma or the level test); and a detailed difference table that becomes stacked labelled blocks under 768px. Both course pages show a short hint box linking to the other course and to this section. Slide 3 links here.
+
+## Course page: structured info (one-year courses)
+
+Optional data fields render as structured blocks instead of plain lists: `reqTable` (background → minimum eligibility table), `syllabus` (term cards, each with a numbered book table in Arabic, title and volume/author split on " – ", plus the private-reading list or chips), `weekDays`/`weekTime` (7-day strip with class days highlighted), `feeTable`/`feeNote` (item, amount, detail). On mobile, tables collapse into compact rows. Courses without these fields keep the plain lists.
+
+## Arabic font everywhere (owner rule, 2026-12-17)
+
+Any Arabic character on the site, even a single letter, renders in Al Qalam. `--f-bn` starts with "Al Qalam", whose @font-face is limited by `unicode-range` to Arabic blocks, so Bangla and Latin text fall through to Hind Siliguri while Arabic inside any text uses Al Qalam. ZWJ/ZWNJ are left out of the range so Bangla conjuncts are not affected. Book lists on course pages use tiles (number, Arabic title, volume/author below), and lists on the one-year course pages use aligned icon cards.
+
+## Theme switch animation
+
+Same effect as the live site: clicking the day/night button reveals the new theme in a circle that grows from the button to cover the screen (View Transitions API, 700 ms, ease-in-out). Browsers without the API, and visitors with reduced motion, get an instant switch.
+
+## Colour picker for visitors (owner decision, 2026-12-17)
+
+All three palettes stay on the site; visitors choose and the choice is remembered (`mk-palette-v2`). গ্রেডিয়েন্ট is the default.
+- Desktop and tablet (768px and up): a round three-colour button left of the theme button opens a small menu, "ওয়েবসাইটের রং", with গ্রেডিয়েন্ট / ক্লিপিও / টিল; the current one has a dot. Closes on outside click or Esc.
+- Mobile: the same three choices are swatch cards in the menu drawer, above the EN / theme buttons. The header gets no extra icon, so it does not crowd.
+- Changing colour uses the same circular reveal as the theme switch, starting at the chosen swatch.
+- Each palette works in day and night mode (6 combinations). Course posters and photos do not change colour.
+- The preview bar's colour buttons are a preview-only extra and go away with the bar at launch.
+
+## Homepage v3 (Master Brief §6 / Phase 4 refinement, 2026-12-18)
+
+Order: hero (with trust strip) → moving subject strip → courses → "which one-year course" → level test → books → recorded courses & free resources → about & teachers → reviews → FAQ → contact CTA. Section backgrounds alternate plain / soft.
+- **Hero:** fixed introduction on the left (Arabic eyebrow تَعَلَّمِ اللُّغَةَ الْعَرَبِيَّةَ, academy name as H1, factual description, "কোর্স দেখুন" + "ফ্রি লেভেল টেস্ট দিন", one trust line). On the right is one programme showcase card that rotates through 5 slides (live courses, one-year courses, personal, recorded, books), with a counter, dots, prev/next and pause. Desktop is two columns. Tablet and mobile stack in the order eyebrow → headline → text → CTA → visual, all centred.
+- **Trust strip:** 4 verified facts (16 courses, 28 e-books, 6 years, free level test) at the bottom edge of the hero; 2×2 on mobile, 4 across from 768px.
+- **Level test:** panel with heading "কোথা থেকে শুরু করবেন বুঝতে পারছেন না?" and 3 numbered steps; horizontal from 768px, vertical with a connecting line on mobile.
+- **Recorded & free:** a recorded-course list rendered from course data (`[data-recorded]`: title, lessons, price; first 4), plus a free-resource panel linking to live `/free`.
+- The one-year comparison table starts closed on the home page.
+- The owner's earlier rule wins over brief §6.1: the H1 stays the academy name, not the "গোছানো পদ্ধতিতে আরবি শিখুন" slogan.
+
+## Motion (owner request, 2026-12-18, Clipio-style)
+- "আরবি শিখলে যা পাবেন" band under the hero: two pill strips with line icons, the first moving right→left (55 s), the second left→right (62 s); both pause on hover. Screen readers get one plain list of the 11 benefits. (This replaced the earlier single subject strip.)
+- Scroll reveal: section heads, cards and panels rise 26px and fade in once; cards in a grid follow each other 90 ms apart.
+- Hero: text rises in on load; the active showcase image zooms slowly, and its caption rises with each slide change.
+- Cards lift 4px on hover (pointer devices only).
+- All motion is off under `prefers-reduced-motion`; content is visible without JavaScript.
+
+## Course guide (owner request, 2026-12-18)
+- A compass button (38px, bottom-left; gentle wiggle plus a pulse ring) and a hero link "কোন কোর্স আপনার জন্য?" both open a small chat-style panel.
+- It asks up to 4 questions: goal, prior Arabic, how to learn, and (for live) how long.
+- After each answer the page moves to the matching part: course filter, level test or books. At the end it lists the suggested courses and highlights their cards.
+- Suggestions are fixed rules over `MK_COURSES`, using each course's own description. Nothing is stored or sent.
+- On mobile it is a bottom sheet, and the WhatsApp and scroll buttons hide while it is open. Motion is off under reduced-motion.
