@@ -305,11 +305,7 @@
         <div><h2 id="rev-h" data-en="Student reviews">শিক্ষার্থীদের মতামত</h2></div>
         <a class="link" href="#" data-route="reviews">সব মতামত দেখুন →</a>
       </div>
-      <div class="reviews">
-        <figure class="review"><blockquote>মুসকান এরাবিক একাডেমির সঙ্গে যুক্ত হয়ে আরবি ভাষা শেখার অনেক নতুন সুযোগ পেয়েছি। শিক্ষকদের আন্তরিকতা, সুন্দর উপস্থাপনা এবং শিক্ষাদানের মান সত্যিই প্রশংসনীয়।</blockquote><figcaption>আফতাবুজ্জামান<span>শিক্ষার্থী</span></figcaption></figure>
-        <figure class="review"><blockquote>এখানে সহজ ও আধুনিক পদ্ধতিতে আরবি শেখানোর চেষ্টা করা হয়। বিশেষ করে শিক্ষার্থীদের শেখার প্রতি আগ্রহ তৈরি করার বিষয়টি আমার কাছে খুব ভালো লেগেছে।</blockquote><figcaption>সোহেল খান<span>শিক্ষার্থী · নিউ ইয়র্ক</span></figcaption></figure>
-        <figure class="review"><blockquote>তাদের শেখানোর পদ্ধতি সহজ, সাবলীল ও বাস্তবমুখী। নিয়মিত শিক্ষা কার্যক্রমের মাধ্যমে আরবি ভাষায় দক্ষতা অর্জনের সুন্দর পরিবেশ তৈরি হয়েছে।</blockquote><figcaption>হেদায়াতুল্লাহ<span>শিক্ষার্থী</span></figcaption></figure>
-      </div>
+      <div class="reviews-host"></div>
     </div>
   </section>
 
@@ -414,6 +410,8 @@
 
 <script src="assets/js/data.js?v=20261219b"></script>
 <script src="assets/js/app.js?v=20261219b"></script>
+<script src="assets/js/reviews-carousel.js"></script>
+<script>document.querySelectorAll(".reviews-host").forEach(function(h){ mkReviews.mount(h); });</script>
 <script src="assets/js/en-switch.js" defer></script>
 </body>
 </html>
