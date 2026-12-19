@@ -485,6 +485,16 @@ button{font:inherit;color:inherit}
 .decide{margin-top:16px;padding:18px 20px;border-radius:var(--r-lg);border:1px dashed var(--c-border);font-size:var(--fs-small)}
 .decide ul{list-style:none;display:grid;gap:8px;margin-top:10px}
 .decide li span{display:inline-block;min-width:96px;font-weight:600;padding:2px 10px;margin-inline-end:8px;border-radius:999px;background:var(--c-soft);text-align:center}
+.decide{position:relative;overflow:hidden;isolation:isolate;padding:20px 22px;border-radius:var(--r-lg,18px);border:1px solid color-mix(in srgb,var(--c-teal) 24%,var(--c-border));background:radial-gradient(70% 90% at 100% 0%,color-mix(in srgb,var(--c-teal) 16%,transparent),transparent 70%),radial-gradient(50% 70% at 0% 100%,color-mix(in srgb,var(--c-gold) 14%,transparent),transparent 70%),var(--c-surface)}
+.decide::before{content:"?";position:absolute;right:16px;top:-24px;font-size:132px;font-weight:700;line-height:1;color:var(--c-teal);opacity:.08;z-index:-1;pointer-events:none;user-select:none}
+.decide>b{display:block;font-size:1.06em;color:var(--c-teal-ink);margin-bottom:4px}
+.decide li{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:14px;border:1px solid var(--c-border);background:color-mix(in srgb,var(--c-surface) 88%,transparent)}
+.decide li>span:first-child{flex:none;white-space:nowrap;margin:0;padding:5px 13px;border-radius:999px;font-weight:700;font-size:.9em}
+.decide li:first-child>span:first-child{background:var(--c-teal);color:var(--c-on-teal,#fff)}
+.decide li+li>span:first-child{background:var(--c-soft);color:var(--c-text);border:1px solid var(--c-border)}
+.decide__t{flex:1;min-width:0;line-height:1.75;padding-top:2px}
+.decide__t .link{font-weight:700}
+.decide li>.decide__t{background:none;border:0;border-radius:0;padding:2px 0 0;margin:0;min-width:0;text-align:left;font-weight:400;font-size:1em;white-space:normal}
 .diff-wrap{margin-top:16px;border:1px solid var(--c-border);border-radius:var(--r-lg);background:var(--c-surface);overflow:hidden}
 .diff-wrap summary{cursor:pointer;padding:16px 20px;font-weight:600}
 .diff{width:100%;border-collapse:collapse;font-size:var(--fs-small)}
@@ -1790,3 +1800,10 @@ button{font:inherit;color:inherit}
   .footer__grid--3>div:last-child{grid-column:1/-1}
   .footer__grid--3>div:last-child ul{grid-template-columns:1fr 1fr;column-gap:20px}
 }
+
+/* course hint banner */
+.course-hint{position:relative;overflow:hidden;isolation:isolate;margin:0 0 20px;padding:18px 22px 18px 84px;border-radius:var(--r-lg,18px);border:1px solid color-mix(in srgb,var(--c-teal) 22%,var(--c-border));background:radial-gradient(60% 120% at 100% 0%,color-mix(in srgb,var(--c-teal) 14%,transparent),transparent 70%),linear-gradient(135deg,var(--c-surface),var(--c-soft));text-align:left!important;text-align-last:left;text-justify:auto;hyphens:none;line-height:1.85;font-size:var(--fs-small)}
+.course-hint::before{content:"\0639";position:absolute;left:18px;top:18px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-ar);font-size:26px;line-height:1;color:var(--c-on-teal,#fff);background:var(--c-teal);box-shadow:0 8px 20px color-mix(in srgb,var(--c-teal) 30%,transparent);z-index:-1}
+.course-hint>b{display:block;font-size:1.08em;color:var(--c-text);margin-bottom:4px}
+.course-hint .link{font-weight:700;white-space:nowrap}
+.course-hint a[href$="#which-course"]{display:inline-block;margin-top:8px;padding:4px 14px;border-radius:999px;background:var(--c-teal);color:var(--c-on-teal,#fff)!important;text-decoration:none;font-weight:600}
