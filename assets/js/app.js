@@ -287,7 +287,7 @@
     host.innerHTML =
       '<div class="tracks">' + card(T.a, 'track--a') + card(T.b, 'track--b') + '</div>' +
       '<div class="decide"><b>এক প্রশ্নে সিদ্ধান্ত:</b> আপনি কি "এসো আরবি শিখি" বা সমমানের কিতাব (কওমি: হেদায়াতুন নাহু/কাফিয়া, আলিয়া: দাখিল) শেষ করেছেন?' +
-        '<ul><li><span>হ্যাঁ</span> <a class="link" href="course.html?c=' + esc(T.a.slug) + '">' + esc(T.a.name) + '</a></li><li><span>না / নিশ্চিত নই</span> <a class="link" href="course.html?c=' + esc(T.b.slug) + '">' + esc(T.b.name) + '</a>, অথবা আগে <a class="link" href="#" data-route="level">ফ্রি লেভেল টেস্ট</a> দিন</li></ul></div>' +
+        '<ul><li><span>হ্যাঁ</span><span class="decide__t"><a class="link" href="course.html?c=' + esc(T.a.slug) + '">' + esc(T.a.name) + '</a></span></li><li><span>না / নিশ্চিত নই</span><span class="decide__t"><a class="link" href="course.html?c=' + esc(T.b.slug) + '">' + esc(T.b.name) + '</a>, অথবা আগে <a class="link" href="#" data-route="level">ফ্রি লেভেল টেস্ট</a> দিন</span></li></ul></div>' +
       '<details class="diff-wrap"><summary>বিস্তারিত পার্থক্য</summary>' +
         '<div class="diff-scroll"><table class="diff"><thead><tr><th scope="col">বিষয়</th><th scope="col">' + esc(T.a.name) + '</th><th scope="col">' + esc(T.b.name) + '</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
       '</details>';
