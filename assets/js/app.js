@@ -1690,7 +1690,18 @@
     });
   }
 
+  function initFooter3(){
+    var g = document.querySelector('.footer__grid'); if (!g || g.dataset.mk3) return;
+    var cols = [].slice.call(g.children); if (cols.length !== 5) return;
+    var brand = cols[0], contact = cols[4], box = document.createElement('div'); box.className = 'footer__contact';
+    var h = contact.querySelector('h2'), ul = contact.querySelector('ul'), pay = contact.querySelector('.footer__pay');
+    if (h){ var hh = document.createElement('p'); hh.className = 'footer__contact-h'; hh.textContent = h.textContent; box.appendChild(hh); }
+    if (ul) box.appendChild(ul); if (pay) box.appendChild(pay);
+    brand.appendChild(box); brand.classList.add('footer__brandcol'); g.removeChild(contact);
+    g.dataset.mk3 = '1'; g.classList.add('footer__grid--3');
+  }
   document.addEventListener('DOMContentLoaded', function(){
+    try { initFooter3(); } catch(e){}
     initSlider(); initRecorded(); initPalette(); initScrollFab(); initTracks();
     initDetail(); initCourses(); initBooks(); initTeachers(); initLinks(); initTheme(); initLang(); initDrawer(); initReveal(); initGuide(); initFaqTabs(); initPayment(); initEnrol(); initEnrolBar(); initBookCheckout(); initCart(); initAccount(); initReceipt(); initSupport();
     var y = $('[data-year]'); if(y) y.textContent = bnNum(new Date().getFullYear());
